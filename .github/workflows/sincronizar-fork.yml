@@ -1,0 +1,21 @@
+# Mantém okanode/ocaum-mcp igual a este repo. Só roda no fork; aqui é ignorado.
+# Sem --force: se alguém commitar direto no fork, falha em vez de apagar o commit.
+name: Sincronizar fork
+
+on:
+  schedule:
+    - cron: "17 9 * * *" # todo dia, 06:17 em Brasília
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sincronizar:
+    if: github.repository == 'okanode/ocaum-mcp'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: gh repo sync okanode/ocaum-mcp --source tostechbr/ocaum-mcp --branch main
+        env:
+          GH_TOKEN: ${{ github.token }}
